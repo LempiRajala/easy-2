@@ -18,13 +18,7 @@ import type {
 const fetchApi = async (path: string, options?: Parameters<typeof fetch>[1]) => {
   const res = await fetch(
     process.env.NEXT_PUBLIC_KEITARO_API_URL + path,
-    {
-      ...options,
-      headers: {
-        ...options?.headers,
-        'Api-Key': process.env.KEITARO_API_KEY!,
-      }
-    }
+    options
   );
   if(!res.ok) {
     console.error(await res.text());

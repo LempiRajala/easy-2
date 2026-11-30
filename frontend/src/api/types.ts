@@ -67,6 +67,12 @@ export interface Campaign extends CampaignInput, Timestamps {
 
 export type CreateCampaignRequest = CampaignInput & {
   name: string;
+  /**
+   * Optional targeting metadata used by the test API. Keitaro itself ignores
+   * these fields, but the create form collects them as requested.
+   */
+  country?: string;
+  offer_id?: number;
 };
 
 export type UpdateCampaignRequest = Partial<CampaignInput>;
@@ -91,7 +97,7 @@ export interface Filter {
   stream_id: number;
   name: string;
   mode: FilterMode;
-  payload: string;
+  payload: string[];
   oid: string;
 }
 
@@ -184,7 +190,7 @@ export interface OfferStream {
 /** Offer attached to a stream (request). Replaces the whole offers list on update. */
 export interface OfferStreamPayload {
   offer_id: number;
-  share: number;
+  share: number; // integer
   state?: "active" | "disabled";
 }
 
@@ -213,12 +219,7 @@ export interface StreamInput {
   offer_selection?: OfferSelection;
 }
 
-export interface Stream
-  extends Omit<
-    StreamInput,
-    "filters" | "triggers" | "landings" | "offers"
-  >,
-    Timestamps {
+export interface Stream extends Omit<StreamInput, "filters" | "triggers" | "landings" | "offers">, Timestamps {
   id: number;
   campaign_id: number;
   name: string;
