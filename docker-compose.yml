@@ -3,7 +3,7 @@ services:
     build:
       context: ./app
     env_file:
-      - ./app/.env
+      - .env
     ports:
       - "8000:8000"
     restart: unless-stopped
@@ -12,7 +12,9 @@ services:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_KEITARO_API_URL: ${NEXT_PUBLIC_KEITARO_API_URL:-http://localhost:8000/api}
+        NEXT_PUBLIC_KEITARO_API_URL: ${NEXT_PUBLIC_KEITARO_API_URL}
+    env_file:
+      - .env
     depends_on:
       - backend
     ports:
